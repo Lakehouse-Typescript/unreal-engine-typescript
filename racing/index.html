@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#0a101b" />
+    <title>Apex GP | Monaco &amp; Monza</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body data-phase="menu">
+    <canvas id="view" aria-label="Open-wheel racing circuit"></canvas>
+    <div id="menu">
+      <div id="shade"></div>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 62 34" aria-hidden="true">
+            <path d="M0 32 29 2h11L12 32H0Zm18 0L45 2h10l7 30H48l-3-15-13 15H18Z" /></svg
+          >APEX<span>GP</span>
+        </div>
+      </header>
+      <main>
+        <div id="location"><i id="flag"></i><span id="venue">Monte Carlo, Monaco</span></div>
+        <h1><span id="trackName">Monaco</span><br /><span id="event">Grand Prix</span></h1>
+        <div id="facts">
+          <span id="length">3.337 km</span><span id="lapsLabel">3 laps</span
+          ><span id="driversLabel">10 drivers</span>
+        </div>
+        <div class="actions">
+          <button class="primary" id="start"><span>Start race</span> <i data-icon="arrow"></i></button>
+          <button id="setup" class="quiet"><i data-icon="adjust"></i>Race setup</button>
+        </div>
+      </main>
+      <footer>
+        <nav id="tracks" aria-label="Circuit">
+          <button data-track="monaco" aria-pressed="true"><svg viewBox="0 0 100 55"></svg>Monaco</button>
+          <button data-track="monza" aria-pressed="false"><svg viewBox="0 0 100 55"></svg>Monza</button>
+        </nav>
+        <div id="livery">
+          <span>Livery</span>
+          <div id="paints" role="group" aria-label="Livery color"></div>
+        </div>
+      </footer>
+    </div>
+    <div id="tools">
+      <button
+        id="radioButton"
+        aria-expanded="false"
+        aria-controls="radioPanel"
+        aria-label="Radio"
+        title="Radio (N)"
+      >
+        <i data-icon="radio"></i><span>Radio</span>
+      </button>
+      <button
+        id="telemetryButton"
+        title="Tyre telemetry (T)"
+        aria-pressed="false"
+        aria-label="Tyre telemetry"
+        aria-controls="telemetry"
+        hidden
+      >
+        <i data-icon="gauge"></i>
+      </button>
+      <button id="camera" title="Camera (C)" aria-label="Change camera" hidden>
+        <i data-icon="camera"></i>
+      </button>
+      <button id="sound" title="Sound (M)" aria-label="Sound" aria-pressed="true">
+        <i data-icon="sound"></i>
+      </button>
+      <button id="help" title="Controls" aria-label="Controls"><i data-icon="keys"></i></button>
+      <button id="expand" title="Fullscreen" aria-label="Fullscreen"><i data-icon="expand"></i></button>
+      <button id="pause" title="Pause (Esc)" aria-label="Pause" hidden><i data-icon="pause"></i></button>
+    </div>
+    <aside id="radioPanel" aria-label="In-car radio" hidden>
+      <div class="radioHeader">
+        <div class="radioTop">
+          <span>In-car radio</span>
+          <button id="radioClose" title="Close (Esc)" aria-label="Close radio"><i data-icon="x"></i></button>
+        </div>
+        <div class="radioSong">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyBand" x2="0" y2="1">
+                <stop stop-color="#482189" />
+                <stop offset=".63" stop-color="#f35864" />
+                <stop offset="1" stop-color="#f3aa68" />
+              </linearGradient>
+              <linearGradient id="sunBand" x2=".12" y2="1">
+                <stop stop-color="#ffe68a" />
+                <stop offset="1" stop-color="#ff7950" />
+              </linearGradient>
+            </defs>
+            <rect width="80" height="80" fill="url(#skyBand)" />
+            <circle cx="48" cy="36" r="22" fill="url(#sunBand)" />
+            <path d="M4 17h2m10 7h1m-6-13h1m12 4h2m42-4h1m6 4h1" stroke="white" />
+            <path d="M0 41l14-8 15 11 9-4 14 7 17-11 11 5v39H0Z" fill="#64246c" />
+            <path d="M0 41l12 5 23 4 12-2 17-1 16-4v37H0Z" fill="#241b43" />
+            <path d="M41 48C21 55 58 54 5 80h62C86 51 23 57 41 48" fill="#b84f82" />
+            <path d="M41 48C25 55 66 54 21 80h36C81 52 24 57 41 48" fill="#17142c" />
+            <path d="M45 57l3 1m3 3 2 2m-1 4-5 5m-4 3-6 5" fill="none" stroke="#ffcda2" stroke-width="1.75" />
+          </svg>
+          <div>
+            <small id="radioStation"></small><strong id="radioTitle"></strong>
+            <div id="radioStatus" role="status"></div>
+          </div>
+        </div>
+        <div class="radioTransport">
+          <button id="radioPrev" title="Previous track ([)" aria-label="Previous track">
+            <i data-icon="previous"></i>
+          </button>
+          <button id="radioPlay" title="Play or pause (B)" aria-label="Play music">
+            <i data-icon="play"></i>
+          </button>
+          <button id="radioNext" title="Next track (])" aria-label="Next track">
+            <i data-icon="next"></i>
+          </button>
+        </div>
+      </div>
+      <div id="radioSources" role="group" aria-label="Music source">
+        <button id="stationTracks" title="Sunset FM (1)" aria-pressed="true">Sunset FM</button>
+        <button
+          id="mirrorTracks"
+          aria-label="Radio Mirror Park"
+          title="Radio Mirror Park (2)"
+          aria-pressed="false"
+        >
+          Mirror Park
+        </button>
+        <button id="localTracks" title="My music (3)" aria-pressed="false">My music</button>
+      </div>
+      <div id="radioList" aria-label="Songs"></div>
+      <p id="radioEmpty" hidden></p>
+      <button id="addMusic"><i data-icon="plus"></i>Add music files</button>
+      <input
+        type="file"
+        id="radioFiles"
+        accept="audio/*,.flac,.m4a,.mp3,.ogg,.wav,.aac,.opus"
+        multiple
+        hidden
+      />
+      <div id="mirrorLibrary" hidden>
+        <label><input type="checkbox" id="keepStation" /> Save in this browser</label>
+        <button id="clearStation" title="Clear playlist and its saved copy">Clear playlist</button>
+      </div>
+      <p id="stationNotice" role="status" hidden></p>
+      <div class="radioMix">
+        <label
+          >Music <input id="radioVolume" type="range" min="0" max="100" value="55" /><output
+            for="radioVolume"
+          ></output
+        ></label>
+        <label
+          >Engine <input id="engineVolume" type="range" min="0" max="100" value="70" /><output
+            for="engineVolume"
+          ></output
+        ></label>
+      </div>
+      <audio id="radioPlayer" preload="none"></audio>
+    </aside>
+    <div id="nowPlaying" role="status" hidden><i data-icon="music"></i><span></span></div>
+    <script type="application/json" id="radioLibrary">
+      /* MUSIC */
+    </script>
+    <section id="hud" hidden>
+      <div id="raceShade"></div>
+      <div id="position">
+        <div class="tag" id="place"></div>
+        <ol id="ranking"></ol>
+      </div>
+      <div id="timing">
+        <strong id="lap"></strong><span id="clock"></span>
+        <div id="sectors"><i></i><i></i><i></i></div>
+        <small id="best"></small>
+      </div>
+      <svg id="map" aria-label="Track map" viewBox="-6 -6 112 72"></svg>
+      <section id="telemetry" aria-label="Tyre telemetry" hidden>
+        <div class="telemetryTitle"><b id="tyreName"></b><span id="tyreRange"></span></div>
+        <div id="tyreGrid"></div>
+        <div class="telemetryStats"><span id="gForce"></span><span id="grip"></span></div>
+        <div id="gripTrack"><div></div></div>
+      </section>
+      <div id="dash">
+        <div id="rev"></div>
+        <div id="readout">
+          <div id="gear"></div>
+          <div><b id="speed">0</b><small>km/h</small></div>
+        </div>
+        <div id="pedals"><i></i><i></i></div>
+        <div id="charge">
+          <i data-icon="bolt"></i><span>ERS</span>
+          <div><i></i></div>
+          <span id="energy"></span>
+        </div>
+      </div>
+      <div id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="message" hidden></div>
+      <div id="hint"></div>
+      <div id="leftWarn" hidden></div>
+      <div id="rightWarn" hidden></div>
+      <div id="behindWarn" hidden></div>
+      <div id="shifts" hidden>
+        <button id="down" aria-label="Downshift">−</button><button id="up" aria-label="Upshift">+</button>
+      </div>
+      <div id="touch">
+        <button data-key="ArrowLeft" aria-label="Left"><i data-icon="left"></i></button>
+        <button data-key="ArrowRight" aria-label="Right"><i data-icon="right"></i></button>
+        <div></div>
+        <button data-key="Space">ERS</button>
+        <button data-key="ArrowDown" aria-label="Brake">Brake</button>
+        <button data-key="ArrowUp" aria-label="Gas">Gas</button>
+      </div>
+    </section>
+    <dialog id="options">
+      <div class="heading">
+        <h2>Race setup</h2>
+        <button data-close aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <div class="setting">
+        Session
+        <div data-field="mode">
+          <button value="race">Grand Prix</button><button value="time">Time trial</button>
+        </div>
+      </div>
+      <div class="setting">
+        Laps
+        <div data-field="laps"><button>1</button><button>3</button><button>5</button></div>
+      </div>
+      <div class="setting" id="opponents">
+        Opponents
+        <div data-field="difficulty">
+          <button value="rookie">Rookie</button><button value="sport">Sport</button
+          ><button value="pro">Pro</button>
+        </div>
+      </div>
+      <div class="setting">
+        Tyres
+        <div data-field="compound">
+          <button value="soft">Soft</button><button value="medium">Medium</button
+          ><button value="hard">Hard</button>
+        </div>
+      </div>
+      <p id="tyreTip"></p>
+      <div class="setting">
+        Light
+        <div id="lighting">
+          <button value="day" aria-pressed="true">Daylight</button
+          ><button value="sunset" aria-pressed="false">Sunset</button>
+        </div>
+      </div>
+      <div class="setting">
+        Gearbox
+        <div data-field="gearbox">
+          <button value="auto">Auto</button><button value="manual">Paddles</button>
+        </div>
+      </div>
+      <div class="setting">
+        Driving
+        <div data-field="assist">
+          <button value="false">Manual</button><button value="true">Assisted</button>
+        </div>
+      </div>
+      <p id="assistText"></p>
+      <button id="apply" class="primary" data-close>Done<i data-icon="check"></i></button>
+    </dialog>
+    <dialog id="controls">
+      <div class="heading">
+        <h2>Controls</h2>
+        <button data-close aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <dl>
+        <dt>Accelerate</dt>
+        <dd>W / ↑</dd>
+        <dt>Brake</dt>
+        <dd>S / ↓</dd>
+        <dt>Steer</dt>
+        <dd>A D / ← →</dd>
+        <dt>Downshift / upshift</dt>
+        <dd>Q / E</dd>
+        <dt>Deploy extra ERS</dt>
+        <dd>Space</dd>
+        <dt>Change camera</dt>
+        <dd>C</dd>
+        <dt>Tyre telemetry / circuit map</dt>
+        <dd>T</dd>
+        <dt>Recover car</dt>
+        <dd>R</dd>
+        <dt>Radio / play or pause music</dt>
+        <dd>N / B</dd>
+        <dt>Sunset FM / Mirror Park / My music</dt>
+        <dd>1 / 2 / 3</dd>
+        <dt>Previous / next song</dt>
+        <dd>[ / ]</dd>
+        <dt>All sound</dt>
+        <dd>M</dd>
+        <dt>Pause / resume</dt>
+        <dd>Esc / P</dd>
+      </dl>
+      <p>
+        Hold the accelerator as the lights go out. Brake before the turn, then aim for the inside curb and
+        accelerate on exit. Braking recharges ERS.
+      </p>
+      <p>
+        Gamepad drivers can use the left stick, triggers, shoulder buttons to shift, and A for ERS. Touch
+        controls appear on the grid.
+      </p>
+    </dialog>
+    <dialog id="break">
+      <div class="heading"><h2 id="status">Paused</h2></div>
+      <div id="summary"></div>
+      <div id="finishTable" hidden></div>
+      <button class="primary" id="resume">Resume<i data-icon="play"></i></button>
+      <button class="quiet" id="restart"><i data-icon="restart"></i>Restart</button>
+      <button class="quiet" id="save"><i data-icon="download"></i>Save replay</button>
+      <button class="quiet" id="home"><i data-icon="home"></i>Main menu</button>
+    </dialog>
+    <div id="loading">
+      <div class="brand">APEX<span>GP</span></div>
+      <small>Preparing grid</small>
+    </div>
+    <script>
+      /* BUNDLE */
+    </script>
+  </body>
+</html>

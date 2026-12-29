@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "noEmit": true, "rootDir": "." },
+  "include": ["src/**/*.ts", "editor/**/*.ts", "racing/**/*.ts", "examples/**/*.ts", "test/**/*.ts"]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "unreal-engine-typescript",
+  "version": "0.1.0",
+  "description": "Build 3D levels, play and simulate them in TypeScript, and export editable scenes to Unreal Editor.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "default": "./dist/runtime.js"
+    },
+    "./package.json": "./package.json",
+    "./racing": {
+      "types": "./dist/racing.d.ts",
+      "default": "./dist/racing.js"
+    }
+  },
+  "bin": {
+    "unreal-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "GUIDE.md",
+    "RUNTIME.md",
+    "INTERCHANGE.md",
+    "LICENSE",
+    "NOTICE",
+    "RACING.md",
+    "CIRCUITS-LICENSE.md"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/editor.mjs && node scripts/racing.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.editor.json",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
+    "demo": "npm run build && node examples/village.mjs",
+    "viewer": "npm run build && node dist/cli.js editor build/viewer.html",
+    "test:viewer": "npm run viewer && node scripts/test-viewer.mjs",
+    "test:package": "npm run build && node scripts/package.mjs",
+    "prepack": "npm run build",
+    "format": "prettier --write src editor racing test examples scripts package.json tsconfig*.json",
+    "test:physics": "npm run build && node scripts/test-physics.mjs",
+    "test:blender": "npm run viewer && node scripts/test-blender.mjs",
+    "race": "npm run build && node dist/cli.js race build/racing.html",
+    "test:radio": "npm run race && node scripts/test-radio.mjs",
+    "test:race": "npm run race && node scripts/test-race.mjs",
+    "replay": "npm run build && node scripts/race-replay.mjs"
+  },
+  "dependencies": {
+    "@types/three": ">=0.180",
+    "fflate": ">=0.8",
+    "three": ">=0.180"
+  },
+  "devDependencies": {
+    "@fontsource-variable/exo-2": ">=5",
+    "@fontsource-variable/inter": ">=5",
+    "@fontsource/barlow-condensed": ">=5",
+    "@types/node": ">=20",
+    "esbuild": ">=0.24",
+    "gltf-validator": ">=2.0.0-dev.3.10",
+    "lucide": ">=0.500",
+    "playwright": ">=1.50",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  },
+  "peerDependencies": {
+    "rapier-typescript": ">=0.1"
+  },
+  "peerDependenciesMeta": {
+    "rapier-typescript": {
+      "optional": true
+    }
+  }
+}

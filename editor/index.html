@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <title>Pinevale · World Studio</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true">
+          <path fill="#c5b1ff" d="M16 1 30 9 16 17 2 9Z" />
+          <path fill="#8762e4" d="M2 11 15 18.5V31L2 23.5Z" />
+          <path fill="#a98bff" d="M17 18.5 30 11V23.5L17 31Z" />
+          <path d="m9 9 7-4 7 4-7 4Z" fill="#524078" />
+        </svg>
+        <strong>World Studio</strong>
+      </div>
+      <button id="project" title="Level menu">
+        <i data-icon="folder"></i><span id="levelName">Pinevale</span><i data-icon="down"></i>
+      </button>
+      <div class="actions">
+        <button id="undo" title="Undo (Ctrl Z)" aria-label="Undo"><i data-icon="undo"></i></button
+        ><button id="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo"><i data-icon="redo"></i></button>
+      </div>
+      <button id="play" class="play"><i data-icon="play"></i>Play</button>
+      <div class="end">
+        <button id="open" title="Open level (Ctrl O)" aria-label="Open level">
+          <i data-icon="open"></i>
+        </button>
+        <button id="save" title="Save level (Ctrl S)" aria-label="Save level">
+          <i data-icon="save"></i><span>Save</span>
+        </button>
+        <button id="export" class="primary"><i data-icon="export"></i>Export<i data-icon="down"></i></button>
+      </div>
+    </header>
+    <div id="studio">
+      <aside id="left">
+        <div class="heading">
+          <h2>Outliner</h2>
+          <button id="add" class="muted"><i data-icon="plus"></i>Add</button>
+        </div>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            type="search"
+            placeholder="Search actors"
+            aria-label="Search actors"
+            id="search"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+        <div id="tree"></div>
+        <div class="actorCount"><i data-icon="layers"></i><span id="actorCount"></span></div>
+      </aside>
+      <main>
+        <canvas id="viewport" tabindex="0" aria-label="3D level viewport"></canvas>
+        <div class="views panelOnly">
+          <button class="glass" id="camera">
+            <i data-icon="camera"></i><span>Perspective</span><i data-icon="down"></i></button
+          ><button class="glass" id="shade">
+            <i data-icon="sun"></i><span>Lit</span><i data-icon="down"></i>
+          </button>
+        </div>
+        <button id="axis" title="Reset view (Home)" aria-label="Reset view" class="panelOnly">
+          <svg viewBox="0 0 86 86" id="axes"></svg>
+        </button>
+        <div id="tools" class="glass panelOnly" role="toolbar" aria-label="Edit tools">
+          <button data-mode="select" title="Select (Q)" aria-label="Select">
+            <i data-icon="select"></i>
+          </button>
+          <button data-mode="translate" title="Move (W)" aria-label="Move"><i data-icon="move"></i></button>
+          <button data-mode="rotate" title="Rotate (E)" aria-label="Rotate">
+            <i data-icon="rotate"></i>
+          </button>
+          <button data-mode="scale" title="Scale (R)" aria-label="Scale"><i data-icon="scale"></i></button>
+          <b></b>
+          <button id="snap" title="Snap transforms (50 cm, 15°, 10%)" aria-pressed="false" aria-label="Snap">
+            <i data-icon="magnet"></i>
+          </button>
+          <button id="grid" title="Meter grid (G)" aria-pressed="false" aria-label="Grid">
+            <i data-icon="grid"></i>
+          </button>
+          <button id="focus" title="Frame selected (F)" aria-label="Frame selected">
+            <i data-icon="focus"></i>
+          </button>
+        </div>
+        <button class="mobile glass panelOnly" id="showLeft" aria-label="Outliner">
+          <i data-icon="layers"></i>
+        </button>
+        <button class="mobile glass panelOnly" id="showRight" aria-label="Inspector">
+          <i data-icon="inspect"></i>
+        </button>
+        <div id="hud">
+          <div class="progress glass">
+            <i data-icon="gem"></i>
+            <div><small>Sun crystals</small><strong id="score">0 / 5</strong></div>
+          </div>
+          <button id="stop" class="glass"><i data-icon="square"></i>Stop<kbd>Esc</kbd></button>
+          <div id="mission" class="glass"></div>
+          <div class="helpPlay glass">
+            <kbd>W A S D</kbd> Move <kbd>Shift</kbd> Sprint <kbd>Space</kbd> Jump <kbd>E</kbd> Door
+            <i data-icon="mouse"></i> Drag to look
+          </div>
+          <div id="stick"><div></div></div>
+          <button id="jump" class="glass" aria-label="Jump"><i data-icon="up"></i></button>
+          <button id="interact" class="glass"></button>
+        </div>
+        <div id="loading">Loading world…</div>
+      </main>
+      <aside id="right">
+        <div class="heading">
+          <h2>Inspector</h2>
+          <button id="more" aria-label="Actor menu" title="Actor menu"><i data-icon="more"></i></button>
+        </div>
+        <div id="properties"></div>
+        <section id="lighting">
+          <h3><i data-icon="sun"></i>World lighting</h3>
+          <label for="time">Time of day<output id="clock">14:00</output></label>
+          <div class="day">
+            <i data-icon="moon"></i><input type="range" id="time" min="0" max="24" step=".25" value="14" /><i
+              data-icon="sun"
+            ></i>
+          </div>
+          <label class="toggle">Shadows<input type="checkbox" id="shadows" checked /></label>
+        </section>
+      </aside>
+    </div>
+    <footer>
+      <div class="status"><span></span><strong id="status">Ready</strong></div>
+      <div class="hints">
+        <i data-icon="mouse"></i> Orbit <i data-icon="hand"></i> Right-drag to pan
+        <i data-icon="zoom"></i> Scroll to zoom <kbd>F</kbd> Focus
+      </div>
+      <button id="help"><i data-icon="keys"></i>Shortcuts</button>
+    </footer>
+    <input type="file" id="levelFile" accept=".json" hidden />
+    <input type="file" id="meshFile" accept=".glb" hidden />
+    <div id="popup" role="menu" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dialog">
+      <form method="dialog">
+        <div class="heading">
+          <h2></h2>
+          <button value="cancel" aria-label="Close"><i data-icon="x"></i></button>
+        </div>
+        <article></article>
+        <div class="confirm">
+          <button value="cancel">Cancel</button><button class="primary" value="ok">OK</button>
+        </div>
+      </form>
+    </dialog>
+    <!--LEVEL-->
+    <script>
+      /* BUNDLE */
+    </script>
+  </body>
+</html>
