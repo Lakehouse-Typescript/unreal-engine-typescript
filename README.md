@@ -2,7 +2,7 @@
 
 Build a 3D level in TypeScript, edit it in your browser and walk through it in third person. The editor works offline. You can also simulate the same level in Node.js or export its geometry and lighting as editable Unreal Editor actors.
 
-Node.js 20+ · [Apex GP](RACING.md) · [World Studio](GUIDE.md) · [Runtime](RUNTIME.md) · [Unreal Editor and GLB](INTERCHANGE.md) · [Apache 2.0](LICENSE)
+Node.js 20+ · [Quick start](#race-at-monaco-and-monza) · [CLI](#command-line) · [Apex GP](RACING.md) · [World Studio](https://github.com/Lakehouse-Typescript/unreal-engine-typescript/blob/main/GUIDE.md) · [Runtime](RUNTIME.md) · [Unreal Editor and GLB](INTERCHANGE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 ![Pinevale with a market square, timber cottages and a clock tower in the offline level editor](examples/pinevale.png)
 
@@ -78,3 +78,9 @@ The [demo](examples/village.mjs) writes the JSON level, a GLB and a complete `bu
 To use the library in another project, run `npm pack` here and install the resulting archive there with `npm install`. The [development guide](GUIDE.md#local-checks) covers browser interaction, package installation and external reference checks.
 
 This independent TypeScript project uses Three.js for rendering. Epic Games distributes Unreal Engine separately. Unreal Engine is a trademark of Epic Games, Inc.
+
+## Command line
+
+After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `unreal-ts`.
+
+Run `check` on the JSON file the village demo creates. Compare the summary after editing the level in World Studio. Keep the same seed when you want to reproduce the original layout.
