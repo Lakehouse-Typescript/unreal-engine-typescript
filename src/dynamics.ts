@@ -10,6 +10,8 @@ export interface PhysicsBody {
   applyImpulse(impulse: Vec3): void
 }
 export interface PhysicsBackend {
+  /** Seconds advanced by a single call to step(). Sessions adopt this interval for movable props. */
+  readonly timestep?: number
   createBody(options: {
     type: "fixed" | "kinematic" | "dynamic"
     position: Vec3
@@ -91,6 +93,12 @@ export class Dynamics {
     }
   }
   step(dt: number) {
+    if (
+      !Number.isFinite(dt) ||
+      dt <= 0 ||
+      (this.physics.timestep !== undefined && dt !== this.physics.timestep)
+    )
+      throw new RangeError("Use the physics timestep in seconds")
     this.syncWalls()
     const p = this.player
     for (let i = 0; i < 3; i++) {

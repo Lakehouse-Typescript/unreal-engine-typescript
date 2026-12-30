@@ -169,3 +169,42 @@ test("scene sync reflects actor edits, lighting, model replacements and deletion
   assert.equal(width(), 2)
   view.dispose()
 })
+
+test("movable props, the player and the physics proxy share the same clock", () => {
+  const level = createLevel("Loading bay")
+  place(level, "player")
+  place(level, "cube", { location: [500, 0, 200], dynamic: true })
+  for (const timestep of [1 / 30, 1 / 120, undefined]) {
+    const dt = timestep ?? 1 / 60
+    const bodies = []
+    let steps = 0
+    const physics = {
+      timestep,
+      createBody({ type, position }) {
+        const body = { type, position, velocity: [0, 0, 0] }
+        bodies.push(body)
+        return body
+      },
+      step() {
+        steps++
+        for (const body of bodies) body.position[0] += body.velocity[0] * dt
+      },
+    }
+    const session = new Session(level, physics)
+    session.input.forward = 1
+    session.world.advance(0.123)
+    session.world.advance(0.377)
+    assert.equal(steps, 0.5 / dt)
+    assert.equal(session.world.time, 0.5)
+    const proxy = bodies.find((body) => body.type === "kinematic")
+    assert.ok(Math.abs(proxy.position[0] - 3.85 * 0.5) < 1e-12)
+    assert.ok(Math.abs(session.player.location[0] - 100 * proxy.position[0]) < 1e-12)
+    if (timestep) assert.throws(() => session.dynamics.step(timestep * 2), /physics timestep/)
+    assert.equal(steps, 0.5 / dt)
+  }
+  for (const timestep of [0, -1, Infinity, NaN]) {
+    assert.throws(() => new Session(level, { timestep }), /fixedDelta/)
+  }
+  level.actors[1].dynamic = false
+  assert.equal(new Session(level, { timestep: 1 / 120 }).world.fixedDelta, 1 / 60)
+})

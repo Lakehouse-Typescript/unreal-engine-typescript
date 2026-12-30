@@ -83,7 +83,7 @@ function addCollision(actor: Actor, a: Placement, level: Level) {
 
 /** Play state is separate from the source level. Recreate the session to restart. */
 export class Session {
-  readonly world = new World()
+  readonly world: World
   readonly player: Character
   readonly collected = new Set<string>()
   readonly doors = new Map<string, Door>()
@@ -99,6 +99,7 @@ export class Session {
     if (!start) throw new Error("Add a Player Start to play this level")
     const simulated = level.actors.some((a) => a.dynamic)
     if (simulated && !physics) throw new Error("Choose a physics-enabled viewer for movable props")
+    this.world = new World({ fixedDelta: simulated ? physics?.timestep : undefined })
     this.player = this.world.spawn(Character, { ...start, mesh: start.kind })
     this.total = level.actors.filter((a) => a.kind === "crystal").length
     for (const a of level.actors) {

@@ -55,7 +55,10 @@
     "race": "npm run build && node dist/cli.js race build/racing.html",
     "test:radio": "npm run race && node scripts/test-radio.mjs",
     "test:race": "npm run race && node scripts/test-race.mjs",
-    "replay": "npm run build && node scripts/race-replay.mjs"
+    "replay": "npm run build && node scripts/race-replay.mjs",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "dependencies": {
     "@types/three": ">=0.180",
@@ -70,6 +73,7 @@
     "esbuild": ">=0.24",
     "gltf-validator": ">=2.0.0-dev.3.10",
     "lucide": ">=0.500",
+    "oxlint": ">=1.95.0",
     "playwright": ">=1.50",
     "prettier": ">=3",
     "typescript": ">=5.9"

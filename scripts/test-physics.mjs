@@ -6,6 +6,17 @@ import { playground, createLevel, place, Session, LevelScene } from "unreal-engi
 if (!physicsPath) throw new Error("Install the rapier-typescript peer or build the sibling project first.")
 const { PhysicsWorld } = await import(pathToFileURL(physicsPath).href)
 const solve = () => new PhysicsWorld({ gravity: [0, 0, -9.8], timestep: 1 / 60 })
+const drop = createLevel("Drop")
+place(drop, "player", { location: [-1000, 0, 0] })
+place(drop, "cube", { id: "crate", location: [0, 0, 1000], dynamic: true })
+for (const hz of [30, 60, 120]) {
+  const physics = new PhysicsWorld({ timestep: 1 / hz })
+  const trial = new Session(drop, physics)
+  assert.equal(trial.world.advance(0.5), hz / 2)
+  assert.equal(trial.world.time, physics.time)
+  const bottom = trial.world.get("crate").location[2] / 100
+  assert.ok(Math.abs(bottom - (10 - 0.5 * 9.81 * 0.5 ** 2)) < 1e-12)
+}
 const level = playground()
 const initial = JSON.stringify(level)
 const session = new Session(level, solve())

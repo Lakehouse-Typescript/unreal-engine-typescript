@@ -63,6 +63,8 @@ session.world.step(60)
 console.log(ball.position)
 ```
 
+For levels with movable props, the session matches its clock to the solver's `timestep`. At `1 / 120`, `session.world.advance(0.5)` runs 60 physics steps and 60 character ticks. Character-only levels and adapters that omit `timestep` use the standard 60 Hz clock.
+
 The build first resolves an installed physics peer, then a built sibling project. Set `WORLD_STUDIO_PHYSICS=off` for the standalone character build. The resulting offline HTML contains the chosen implementation.
 
 ## Embed a game

@@ -192,3 +192,37 @@ test("the generated Python sync preserves hand edits on repeated imports with an
   if (result.error?.code === "ENOENT") return t.skip("Python 3 is optional")
   assert.equal(result.status, 0, result.stderr)
 })
+
+test("repeated GLB props reuse geometry while material and descendant edits get distinct meshes", async () => {
+  function* crates() {
+    const group = new Group()
+    const cube = new Mesh(new BoxGeometry(), new MeshStandardMaterial())
+    group.add(cube)
+    yield actor(group, "one")
+    group.position.x = 3
+    yield actor(group, "two")
+    cube.material.color.set(0xff0000)
+    yield actor(group, "red")
+    cube.position.y = 2
+    yield actor(group, "raised")
+    const attr = cube.geometry.attributes.normal
+    attr.setXYZ(0, 0, 0, 1)
+    yield actor(group, "changed")
+  }
+  const bundle = unrealBundle(crates())
+  for (const bytes of [writeGLB(crates()), bundle["scene.glb"]]) {
+    const scene = await read(bytes)
+    const [a, b, red, raised, changed] = scene.children
+    assert.equal(scene.children.length, 5)
+    assert.equal(a.geometry, b.geometry)
+    assert.equal(b.position.x, 3)
+    assert.equal(b.material.color.getHex(), 0xffffff)
+    assert.equal(red.material.color.getHex(), 0xff0000)
+    assert.equal(raised.geometry.attributes.position.getY(0) - red.geometry.attributes.position.getY(0), 2)
+    assert.equal(raised.geometry.attributes.normal.getZ(0), 0)
+    assert.equal(changed.geometry.attributes.normal.getZ(0), 1)
+  }
+  const names = manifest(bundle).actors.map((a) => a.mesh)
+  assert.equal(new Set(names).size, 4)
+  assert.equal(names[0], names[1])
+})

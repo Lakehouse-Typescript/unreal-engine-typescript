@@ -42,6 +42,7 @@ function materialData(m: MeshStandardMaterial, tint: Color) {
 
 type Primitive = {
   material: ReturnType<typeof materialData>
+  materialKey: string
   positions: number[]
   normals: number[]
   colors: number[]
@@ -80,7 +81,7 @@ function extract(root: Object3D) {
       const key = JSON.stringify([material, !!color])
       let batch = batches.get(key)
       if (!batch) {
-        batch = { material, positions: [], normals: [], colors: [], indices: [] }
+        batch = { material, materialKey: key, positions: [], normals: [], colors: [], indices: [] }
         batches.set(key, batch)
       }
       const { positions, normals, colors, indices } = batch
@@ -132,6 +133,27 @@ function extract(root: Object3D) {
   // roundoff to identical instances and prevent sharing a single mesh asset.
   visit(root, new Matrix4())
   return [...batches.values()]
+}
+
+// Compare the resolved values, including child transforms and per-instance colors.
+// Reusing one mesh object alone says little about the pose exported at each pivot.
+function sameParts(a: Primitive[], b: Primitive[]) {
+  function same(x: number[], y: number[]) {
+    if (x.length !== y.length) return false
+    for (let i = 0; i < x.length; i++) if (!Object.is(x[i], y[i])) return false
+    return true
+  }
+  return (
+    a.length === b.length &&
+    a.every(
+      (part, i) =>
+        part.materialKey === b[i].materialKey &&
+        same(part.positions, b[i].positions) &&
+        same(part.normals, b[i].normals) &&
+        same(part.colors, b[i].colors) &&
+        same(part.indices, b[i].indices),
+    )
+  )
 }
 
 type Fields = Record<string, unknown>
@@ -286,6 +308,8 @@ function build(actors: Iterable<ExportActor>, files?: Record<string, Uint8Array>
   const manifest: Fields[] = []
   const ids = new Set<string>()
   const meshes = new Map<string, number>()
+  // Only retain the previous actor's source arrays for runs of repeated objects.
+  let previous: { parts: Primitive[]; mesh: number; asset?: string } | undefined
   for (const { id, name, object } of actors) {
     if (typeof name !== "string" || !name.trim()) throw new Error("Each actor needs a name")
     if (typeof id !== "string" || !id.trim() || ids.has(id))
@@ -331,8 +355,11 @@ function build(actors: Iterable<ExportActor>, files?: Record<string, Uint8Array>
     }
     const parts = extract(object)
     if (!parts.length) continue
-    let mesh: number
-    if (files) {
+    let mesh: number, asset: string | undefined
+    if (previous && sameParts(previous.parts, parts)) {
+      mesh = previous.mesh
+      asset = previous.asset
+    } else if (files) {
       const model = new Glb()
       model.node({ mesh: model.mesh(parts, true) })
       const bytes = model.finish()
@@ -345,8 +372,10 @@ function build(actors: Iterable<ExportActor>, files?: Record<string, Uint8Array>
       files[path] = bytes
       mesh = meshes.get(key) ?? scene.mesh(parts)
       meshes.set(key, mesh)
-      manifest.push({ ...transform, type: "static", mesh: key })
+      asset = key
     } else mesh = scene.mesh(parts)
+    previous = { parts, mesh, asset }
+    if (files) manifest.push({ ...transform, type: "static", mesh: asset })
     scene.node({ ...node, mesh })
   }
   return { glb: scene.finish(), manifest }

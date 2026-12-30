@@ -60,7 +60,7 @@ for (const [path, bytes] of Object.entries(bundle)) {
 }
 ```
 
-For a single file, use `writeGLB(scene.exportActors())`. Both exporters accept an iterable of `{ id, name, object }` entries. Supply a Three.js mesh, group or targeted directional light as each root. Keep its world transform representable by translation, rotation and nonzero scale. The exporter flattens visible mesh descendants at the current pose and preserves the root pivot. Set `object.userData.excludeFromExport = true` on helpers to leave them in the editor.
+For a single file, use `writeGLB(scene.exportActors())`. Place repeated props together in the iterable to share their mesh in the GLB. Each actor retains its own ID, transform and pivot. Both exporters accept an iterable of `{ id, name, object }` entries. Supply a Three.js mesh, group or targeted directional light as each root. Keep its world transform representable by translation, rotation and nonzero scale. The exporter flattens visible mesh descendants at the current pose and preserves the root pivot. Set `object.userData.excludeFromExport = true` on helpers to leave them in the editor.
 
 For an existing binary model, use `level.models.arch = importModel(bytes)`, then `place(level, "model", { model: "arch" })`. The importer flattens the active glTF 2.0 scene into static triangles, centers the base pivot and multiplies vertex RGB by material base color. Use a self-contained GLB up to 64 MiB with dense geometry attributes. The level can hold 500,000 imported triangles across its model library.
 
