@@ -16,7 +16,7 @@ Usage:
   unreal-ts editor [file.html] [level.json]  Create an offline editor in build/viewer.html
   unreal-ts export level.json directory    Save scene.glb and an Unreal Editor bundle
 
-  -h, --help  Show this guide
+  -h, --help  Show this help
   --version   Print the installed version
 
 Example:

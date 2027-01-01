@@ -1,6 +1,10 @@
 # World Studio
 
-[Quick start](README.md) · [Actors and components](RUNTIME.md) · [File exchange](INTERCHANGE.md)
+[Project overview](README.md) · [Quick start](README.md#race-at-monaco-and-monza) · [CLI](README.md#command-line)
+
+[Edit a world](#edit-a-world) · [Play a level](#play-a-level) · [Physics Yard](#physics-yard) · [Embed a game](#embed-a-game) · [Local checks](#local-checks)
+
+[Actors and components](RUNTIME.md) · [File exchange](INTERCHANGE.md)
 
 ## Edit a world
 

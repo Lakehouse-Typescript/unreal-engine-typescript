@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { zipSync } from "fflate"
 import { mkdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"

@@ -49,6 +49,7 @@
     "CIRCUITS-LICENSE.md"
   ],
   "scripts": {
+    "cli": "node dist/cli.js",
     "build": "tsc && node scripts/editor.mjs && node scripts/racing.mjs",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.editor.json",
     "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
