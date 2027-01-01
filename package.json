@@ -2,6 +2,14 @@
   "name": "unreal-engine-typescript",
   "version": "0.1.0",
   "description": "Build 3D levels, play and simulate them in TypeScript, and export editable scenes to Unreal Editor.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/unreal-engine-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/unreal-engine-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/unreal-engine-typescript/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "license": "Apache-2.0",

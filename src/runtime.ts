@@ -545,3 +545,5 @@ export { DampedSpring } from "./spring.js"
 export { Suspension, type SuspensionOptions, type SuspensionRoad } from "./suspension.js"
 export * from "./vehicle.js"
 export { PeriodicSpline } from "./periodic-spline.js"
+
+export type { Listener as TriggerListener }

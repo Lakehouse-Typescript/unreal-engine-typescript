@@ -12,7 +12,7 @@ export interface Input {
   interact?: boolean
 }
 
-interface Door {
+export interface Door {
   actor: Actor
   panel: BoxComponent
   open: boolean
