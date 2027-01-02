@@ -1,4 +1,4 @@
-# Unreal Engine TypeScript
+# Unreal Engine TypeScript - Build 3D levels and export them to Unreal Editor
 
 Build a 3D level in TypeScript, edit it in your browser and walk through it in third person. The editor works offline. You can also simulate the same level in Node.js or export its geometry and lighting as editable Unreal Editor actors.
 

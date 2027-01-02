@@ -12,6 +12,16 @@
   },
   "type": "module",
   "sideEffects": false,
+  "keywords": [
+    "unreal-engine",
+    "unreal-editor",
+    "typescript",
+    "3d",
+    "level-editor",
+    "game-development",
+    "simulation",
+    "scene-export"
+  ],
   "license": "Apache-2.0",
   "engines": {
     "node": ">=20"
